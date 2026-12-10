@@ -24,6 +24,30 @@
           "value": "这一例子表明，二次 APN 映射的分量极化双线性型所具有的结构，会排除一种在 $\\mathbb F_2^8$ 中确实存在的向量空间划分类型。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded from unique partition membership, derivative directions and component counts as appropriate. A zero-dimensional radical is permitted and contributes no partition member.",
+        "correspondence": {
+          "conclusion": "There exists a geometric partition with fifteen two-dimensional and fourteen four-dimensional parts, and there exists no quadratic APN self-map whose nonzero component radicals have those positive-dimensional counts.",
+          "correspondence": "Theorem II.21 gives geometric existence at i = 3. Theorems II.3–II.4 identify the positive component radicals with the associated partition and its type with the corresponding amplitude distribution in Theorem IV.5 and VI.1.",
+          "definitions": "Definition I.1 gives APN and the prose following Definition I.2 gives quadraticity. Definition II.2 gives the partition notion. The paper’s V_b is the component radical because b being constant on the derivative image is equivalent to its vanishing on the linear part.",
+          "hypotheses": "The space is binary of dimension eight. The partition covers each nonzero vector uniquely. Map realization means APN in every nonzero direction and a bilinear normalized polarization. Only nonzero output functionals are counted.",
+          "reviewer": "site-review-h1tfqIYhtcN1SjBcpohKfqBLO8Mey1ipvkIqikkX-gg",
+          "scope": "One concrete type for VI.3 is in scope. Its nonrealizability also answers the quadratic i = 3 subquestion of VI.1. The authors propose the general problem and the fixed archive supplies the written exclusion of this instance.",
+          "source_statement": "Open Problem VI.3 on page 14 asks for further types that occur geometrically and are excluded for quadratic APN functions. The frozen README specializes the question to the eight-dimensional type selected in the fixed archive."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib. Its source correspondence uses Definition I.1, Definition II.2 and Theorems II.3, II.4 and II.21. The separate written exclusion is at the pinned TrureTuring archive.",
+        "domains": "The input and output are Fin 8 → ZMod 2 and the component indices range over the linear dual of the output. All vector spaces and sets of functionals in the target are finite.",
+        "evidence": {
+          "audit_sha256": "0faeab2d68bd6a87251d2cae5ab3c9c863bbdffef4104bdfdd954251378f370b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fa88557eb8444ec61423d2f36ea6f7781ff1c78eaa2b2bd14631f3a1cb7a327"
+        },
+        "nonvacuity": "Refining three parts of a 4-spread gives an actual geometric partition. The counts cover 255 nonzero vectors and the component profile covers all 255 nonzero functionals.",
+        "preparer": "site-publication-ad2b04f53ff08a779e660837103a51cfb1963d7f",
+        "reviewer": "site-review-h1tfqIYhtcN1SjBcpohKfqBLO8Mey1ipvkIqikkX-gg",
+        "source_sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b",
+        "target_digest": "ac72854cf889c6022cdf7cc4f7d94af1420f5d7cbf301b75f05da6f83c4f9c92"
+      },
       "source": {
         "authors": [
           "Sophie Hannah Bénéteau",
@@ -37,7 +61,7 @@
         "revision": "ad2b04f53ff08a779e660837103a51cfb1963d7f",
         "sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac72854cf889c6022cdf7cc4f7d94af1420f5d7cbf301b75f05da6f83c4f9c92"
     }
   }
