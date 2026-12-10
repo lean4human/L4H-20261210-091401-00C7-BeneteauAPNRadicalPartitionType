@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091401-00C7-BeneteauAPNRadicalPartitionType",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=\\mathbb F_2^8$. Show that there is a collection of fifteen two-dimensional subspaces and fourteen four-dimensional subspaces of $X$ such that each nonzero vector of $X$ belongs to exactly one member of the collection. This is a vector space partition of type $[2^{15},4^{14}]$.\n\nShow that no quadratic almost perfect nonlinear (APN) map $F:X\\to X$ has this partition type. For each nonzero output linear functional $b\\in X^*$, let $R_b$ be the radical of the polarized component $b\\circ F$. The type is realized if exactly fifteen nonzero $b$ have $\\dim R_b=2$, exactly fourteen have $\\dim R_b=4$, and every remaining nonzero $b$ has $\\dim R_b=0$.",
+          "title": "A partition type ruled out for quadratic APN maps in dimension eight",
+          "value": "This example identifies a type of vector space partition that exists in $\\mathbb F_2^8$ and is forbidden by the additional structure of the polar forms of quadratic APN maps."
+        },
+        "zh": {
+          "statement": "设 $X=\\mathbb F_2^8$。证明 $X$ 中存在由十五个二维子空间和十四个四维子空间组成的子空间族，使得 $X$ 的每个非零向量恰好属于其中一个子空间。这种向量空间划分的类型记为 $[2^{15},4^{14}]$。\n\n再证明任何二次几乎完全非线性（APN）映射 $F:X\\to X$ 都无法实现这种划分类型。对每个非零输出线性泛函 $b\\in X^*$，记分量函数 $b\\circ F$ 的极化双线性型的根空间为 $R_b$。实现该类型是指恰有十五个非零 $b$ 满足 $\\dim R_b=2$，恰有十四个满足 $\\dim R_b=4$，其余非零 $b$ 均满足 $\\dim R_b=0$。",
+          "title": "八维二次几乎完全非线性函数无法实现的一种向量空间划分类型",
+          "value": "这一例子表明，二次 APN 映射的分量极化双线性型所具有的结构，会排除一种在 $\\mathbb F_2^8$ 中确实存在的向量空间划分类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sophie Hannah Bénéteau",
+          "Nicolas Goluboff",
+          "Lukas Kölsch",
+          "Divyesh Vaghasiya"
+        ],
+        "locator": "§VI, Open Problem VI.3, p. 14 (PDF p. 14). Dimension-eight example for VI.3, corresponding to i = 3 in VI.1 (p. 13) and Theorem IV.5 (p. 12).",
+        "path": "README.md",
+        "prior_credit": "Bénéteau, Goluboff, Kölsch and Vaghasiya pose VI.3 and give the geometric construction in Theorem II.21. The cited TrureTuring archive supplies a written proof excluding the type for quadratic APN maps and records Lean verification as pending.",
+        "revision": "ad2b04f53ff08a779e660837103a51cfb1963d7f",
+        "sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b"
+      },
+      "state": "preparing",
+      "target_digest": "ac72854cf889c6022cdf7cc4f7d94af1420f5d7cbf301b75f05da6f83c4f9c92"
+    }
+  }
 }
