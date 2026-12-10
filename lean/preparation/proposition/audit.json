@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every part contains zero, whose membership is outside the unique-coverage condition. The Fin 29 cut at 15 includes indices 0 through 14 in dimension two.",
+      "clause": "geometric-partition",
+      "conclusion": "PartitionExists asserts existence with exactly the prescribed counts and unique coverage as in Definition II.2 and the frozen statement.",
+      "definitions": "Fin 8 → ZMod 2 represents the binary eight-dimensional space. The partition family consists of submodules over ZMod 2, with finrank as dimension.",
+      "dependencies": "The model uses finite submodules and their dimensions in Mathlib. The source construction is the i = 3 specialization of Theorem II.21 on page 7.",
+      "hypotheses": "The family is a collection of distinct members, represented by an injective enumeration. The first 15 indices have dimension two and the remaining 14 have dimension four.",
+      "nonvacuity": "Theorem II.21 constructs this type by refining three members of a 4-spread. The resulting parts cover 15 times 3 plus 14 times 15 nonzero vectors, totaling 255.",
+      "quantifiers": "There exists one family of 29 subspaces. For each nonzero vector there is exactly one member containing it.",
+      "scope_and_credit": "Bénéteau, Goluboff, Kölsch and Vaghasiya give this geometric existence result in Theorem II.21. It supplies the first conjunct of the concrete VI.3 example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression vanishes at a zero input and on the diagonal in characteristic two. Constants and linear terms cancel so affine summands are permitted.",
+      "clause": "quadratic-polarization",
+      "conclusion": "Bilinearity expresses Boolean coordinate degree at most two. In the multilinear Boolean expansion, quadratic terms give bilinear cross terms, and any higher-degree monomial would give a mixed term of total degree above two.",
+      "definitions": "Target lines 5–6 encode linearity in both arguments by a linear map into a linear-map space. The polar form of each coordinate is the corresponding coordinate of B.",
+      "dependencies": "The quadratic convention occurs on page 1 following Definition I.2. The frozen Target uses Mathlib linear maps and the characteristic-two coordinate model.",
+      "hypotheses": "Both inputs and the output of B are over the binary field. The right-hand side has all four terms of the normalized polarization, including F evaluated at zero.",
+      "nonvacuity": "For a coordinate-wise quadratic map the displayed expression supplies its bilinear witness. The pointwise equality uniquely fixes B for each such F.",
+      "quantifiers": "For each proposed map F, the outer existential binds a bilinear B. IsPolar requires its displayed value for every pair of input vectors x and y.",
+      "scope_and_credit": "This encodes the source authors’ convention of a quadratic form plus an affine function, with the normalized polarization also specified in the archived example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded zero direction would give a constant derivative. Fibers may be empty, and for a nonzero direction x and x + a are distinct inputs in the same fiber.",
+      "clause": "apn-derivative",
+      "conclusion": "Each such fiber has at most two elements. This agrees with differential uniformity two in Definition I.1 because each nonempty fiber contains a pair.",
+      "definitions": "The derivative at a is the map taking x to F(x + a) + F(x). The Lean definition filters the finite input space by equality of this value to z.",
+      "dependencies": "Definition I.1 on page 1 supplies the APN definition. The finite cardinality in the target uses Finset.univ over the binary coordinate space.",
+      "hypotheses": "The direction is required to be nonzero. The output z ranges over the entire eight-dimensional binary codomain, including zero.",
+      "nonvacuity": "There are nonzero directions. For each, the fiber at F(a) + F(0) contains the distinct points 0 and a, so an upper bound of two is equivalent to maximum exactly two.",
+      "quantifiers": "For each nonzero direction a and every output z, all input vectors x solving the derivative equation are counted in a single finite fiber.",
+      "scope_and_credit": "The paper’s APN condition is imposed on the entire self-map F. The target and manuscript impose neither bijectivity nor a fixed output at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radical includes the zero vector for every b. A zero-dimensional radical is the zero space. The defining operation on b = 0 is available in Lean and is excluded by the type predicate.",
+      "clause": "component-radical",
+      "conclusion": "For nonzero x, the derivative in direction x is affine with an affine hyperplane as image under the APN and bilinearity conditions. Its image is in one of the two hyperplanes with normal b exactly when b annihilates its linear part. This identifies the paper’s V_b with R_b, including zero.",
+      "definitions": "The usual basis dot product identifies each index of the paper with one output linear functional. The infimum of the kernels of b composed with B.flip y is the radical.",
+      "dependencies": "The bridge uses the derivative and V_b definitions of Section II on page 2, Lemma II.1 and Theorem II.3 on page 3, and the frozen intersection-of-kernels definition.",
+      "hypotheses": "The component is b composed with F, whose scalar polarization is b composed with B by linearity. Only nonzero b enter the partition type.",
+      "nonvacuity": "The dual has 255 nonzero functionals. For nonzero x the hyperplane direction has a unique nonzero annihilator over the binary field, which gives the part containing x.",
+      "quantifiers": "For each nonzero output functional b, an input x belongs to the radical precisely when the scalar polar value vanishes for every input y.",
+      "scope_and_credit": "The paper defines the associated parts by derivative images. The archive’s radical description and the frozen Lean kernel expression identify the same parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial index b = 0 is absent from all counts. The 226 zero spaces do not contribute partition members. No positive radical dimension other than two or four is allowed.",
+      "clause": "radical-type-counts",
+      "conclusion": "The counts are 15 and 14, leaving 226 zero-dimensional radicals among 255 indices. By Theorem II.4 this is the amplitude distribution indexed by i = 3.",
+      "definitions": "The paper’s type lists dimensions with multiplicities. Theorem II.3 gives disjoint nonzero parts for distinct nonzero indices, so counting their positive-dimensional radicals by index gives the part counts.",
+      "dependencies": "Definition I.3, Definition II.2 and Theorems II.3–II.4 give the interpretation. Theorem IV.5 and Open Problem VI.1 give the eight-dimensional parameter i.",
+      "hypotheses": "The count predicates require b to be nonzero and finrank to equal the claimed dimension. The dimension disjunction forces every remaining nonzero index to have dimension zero.",
+      "nonvacuity": "All 255 indices are accounted for and both positive counts are enforced. Theorem II.21 establishes that the underlying geometric type exists independently of realization by a map.",
+      "quantifiers": "The allowed dimensions apply to every nonzero functional. Two exact cardinality equalities count the functionals with dimensions two and four.",
+      "scope_and_credit": "The source authors list this distribution as a candidate in Theorem IV.5 and ask about it in VI.1. The TrureTuring archive supplies the later exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target excludes every realization of the type, regardless of the actual arrangement of its parts. Other dimensions and candidate amplitude distributions are outside this proposition.",
+      "clause": "apn-exclusion",
+      "conclusion": "The whole target asks for a proof that the type exists and that no allowed map realizes it. This provides one concrete example for VI.3 and settles the quadratic i = 3 case of VI.1 in the negative.",
+      "definitions": "IsAPN, IsPolar and HasPartitionType specify exactly the map properties inside the negated existential. F has binary dimension eight on both sides.",
+      "dependencies": "Theorem II.21 gives geometric existence and Theorems II.3–II.4 identify the associated type. The archive records its exclusion proof at lines 75–157 and pending Lean verification at line 192.",
+      "hypotheses": "The exclusion applies to every quadratic APN self-map of the fixed binary space. A partition witness from the first conjunct does not constrain the second conjunct.",
+      "nonvacuity": "The first conjunct has the source construction as a witness. Theorem IV.5 leaves this type among its candidates, so the exclusion requires the separate argument cited in the archive.",
+      "quantifiers": "The target conjoins geometric existence with the negation of existence of one map F and its bilinear polarization B satisfying APN and the radical profile.",
+      "scope_and_credit": "The paper authors pose general VI.3 and give the geometric construction. TrureTuring contributors specify and give a written exclusion for this concrete eight-dimensional type.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8fa88557eb8444ec61423d2f36ea6f7781ff1c78eaa2b2bd14631f3a1cb7a327",
+  "repository": "lean4human/L4H-20261210-091401-00C7-BeneteauAPNRadicalPartitionType",
+  "reviewer_operation": "site-review-h1tfqIYhtcN1SjBcpohKfqBLO8Mey1ipvkIqikkX-gg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the entire frozen mathematical statement and its assumptions, including ambient space, geometric existence, quadraticity, APN derivatives, component radicals, their exact counts and the negated realization. The two conjuncts and all restrictions on x, a, z, y and b are represented in the frozen Lean text. The paper’s general VI.3 question, its specific i = 3 overlap with VI.1, and the source construction and later written exclusion have distinct fixed citations.",
+  "source_digest": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b",
+  "target_id": "proposition"
+}
