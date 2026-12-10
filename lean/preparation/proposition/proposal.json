@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=\\mathbb F_2^8$. Show that there is a collection of fifteen two-dimensional subspaces and fourteen four-dimensional subspaces of $X$ such that each nonzero vector of $X$ belongs to exactly one member of the collection. This is a vector space partition of type $[2^{15},4^{14}]$.",
+      "id": "geometric-partition",
+      "lean_fragment": "def BeneteauAPN.PartitionExists : Prop :=\n  ∃ P : Fin 29 → Submodule (ZMod 2) BeneteauAPN.V,\n    Function.Injective P ∧\n    (∀ i, Module.finrank (ZMod 2) (P i) = (if i.val < 15 then 2 else 4)) ∧\n    ∀ x : BeneteauAPN.V, x ≠ 0 → ∃! i : Fin 29, x ∈ P i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map $F:X\\to X$ is quadratic if its coordinate functions have Boolean degree at most two. Equivalently, its polarization $B(x,y)=F(x+y)+F(x)+F(y)+F(0)$ is bilinear over $\\mathbb F_2$.",
+      "id": "quadratic-polarization",
+      "lean_fragment": "def BeneteauAPN.IsPolar (F : BeneteauAPN.V → BeneteauAPN.V)\n    (B : BeneteauAPN.Bilinear) : Prop :=\n  ∀ x y : BeneteauAPN.V, B x y = F (x + y) + F x + F y + F 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The APN condition requires that for every $a\\in X\\setminus\\{0\\}$ and every $z\\in X$, the equation $F(x+a)+F(x)=z$ have at most two solutions $x\\in X$.",
+      "id": "apn-derivative",
+      "lean_fragment": "def BeneteauAPN.IsAPN (F : BeneteauAPN.V → BeneteauAPN.V) : Prop :=\n  ∀ a z : BeneteauAPN.V, a ≠ 0 →\n    (Finset.univ.filter fun x : BeneteauAPN.V => F (x + a) + F x = z).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $b\\in X^*\\setminus\\{0\\}$, the radical is $R_b=\\{x\\in X\\mid \\forall y\\in X,\\ b(B(x,y))=0\\}$.",
+      "id": "component-radical",
+      "lean_fragment": "noncomputable def BeneteauAPN.radical\n    (B : BeneteauAPN.Bilinear) (b : BeneteauAPN.Component) :\n    Submodule (ZMod 2) BeneteauAPN.V :=\n  ⨅ y : BeneteauAPN.V, LinearMap.ker (b.comp (B.flip y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The type is realized if exactly fifteen nonzero $b$ have $\\dim R_b=2$, exactly fourteen have $\\dim R_b=4$, and every remaining nonzero $b$ has $\\dim R_b=0$.",
+      "id": "radical-type-counts",
+      "lean_fragment": "def BeneteauAPN.HasPartitionType (B : BeneteauAPN.Bilinear) : Prop :=\n  (∀ b : BeneteauAPN.Component, b ≠ 0 →\n    let r := Module.finrank (ZMod 2) (BeneteauAPN.radical B b)\n    r = 0 ∨ r = 2 ∨ r = 4) ∧\n  Set.ncard {b : BeneteauAPN.Component |\n    b ≠ 0 ∧ Module.finrank (ZMod 2) (BeneteauAPN.radical B b) = 2} = 15 ∧\n  Set.ncard {b : BeneteauAPN.Component |\n    b ≠ 0 ∧ Module.finrank (ZMod 2) (BeneteauAPN.radical B b) = 4} = 14",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that no quadratic almost perfect nonlinear (APN) map $F:X\\to X$ has this partition type.",
+      "id": "apn-exclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  BeneteauAPN.PartitionExists ∧\n    ¬ (∃ (F : BeneteauAPN.V → BeneteauAPN.V) (B : BeneteauAPN.Bilinear),\n        BeneteauAPN.IsAPN F ∧ BeneteauAPN.IsPolar F B ∧ BeneteauAPN.HasPartitionType B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad2b04f53ff08a779e660837103a51cfb1963d7f",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies one eight-dimensional example and keeps both obligations explicit: geometric existence and exclusion for every quadratic APN self-map. It encodes the associated partition through counts of component radicals.",
+      "credit": "Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch and Divyesh Vaghasiya pose VI.3 and supply the geometric construction. The fixed TrureTuring archive records the written proof of the exclusion.",
+      "motivation": "Open Problem VI.3 asks for further vector space partition types excluded by quadratic APN structure. This type is geometrically possible by Theorem II.21 and corresponds to a candidate in Open Problem VI.1.",
+      "statement": "Let $X=\\mathbb F_2^8$. Show that there is a collection of fifteen two-dimensional subspaces and fourteen four-dimensional subspaces of $X$ such that each nonzero vector of $X$ belongs to exactly one member of the collection. This is a vector space partition of type $[2^{15},4^{14}]$.\n\nShow that no quadratic almost perfect nonlinear (APN) map $F:X\\to X$ has this partition type. For each nonzero output linear functional $b\\in X^*$, let $R_b$ be the radical of the polarized component $b\\circ F$. The type is realized if exactly fifteen nonzero $b$ have $\\dim R_b=2$, exactly fourteen have $\\dim R_b=4$, and every remaining nonzero $b$ has $\\dim R_b=0$.",
+      "title": "A partition type ruled out for quadratic APN maps in dimension eight"
+    },
+    "zh": {
+      "contribution": "目标固定一个八维实例，要求证明这种划分存在，并排除所有二次 APN 自映射对该类型的实现。Lean 通过按维数统计非零分量的根空间来表达关联划分。",
+      "credit": "Sophie Hannah Bénéteau、Nicolas Goluboff、Lukas Kölsch 和 Divyesh Vaghasiya 提出 VI.3 并给出几何构造。固定的 TrureTuring 档案给出排除该类型的书面论证。",
+      "motivation": "开放问题 VI.3 要求找出更多二次 APN 映射无法实现的向量空间划分类型。定理 II.21 给出这种八维划分的几何存在性，它也对应开放问题 VI.1 中的一种候选振幅分布。",
+      "statement": "设 $X=\\mathbb F_2^8$。证明 $X$ 中存在由十五个二维子空间和十四个四维子空间组成的子空间族，使得 $X$ 的每个非零向量恰好属于其中一个子空间。这种向量空间划分的类型记为 $[2^{15},4^{14}]$。\n\n再证明任何二次几乎完全非线性（APN）映射 $F:X\\to X$ 都无法实现这种划分类型。对每个非零输出线性泛函 $b\\in X^*$，记分量函数 $b\\circ F$ 的极化双线性型的根空间为 $R_b$。实现该类型是指恰有十五个非零 $b$ 满足 $\\dim R_b=2$，恰有十四个满足 $\\dim R_b=4$，其余非零 $b$ 均满足 $\\dim R_b=0$。",
+      "title": "八维二次几乎完全非线性函数无法实现的一种向量空间划分类型"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091401-00C7-BeneteauAPNRadicalPartitionType",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded from unique partition membership, derivative directions and component counts as appropriate. A zero-dimensional radical is permitted and contributes no partition member.",
+    "correspondence": {
+      "conclusion": "There exists a geometric partition with fifteen two-dimensional and fourteen four-dimensional parts, and there exists no quadratic APN self-map whose nonzero component radicals have those positive-dimensional counts.",
+      "correspondence": "Theorem II.21 gives geometric existence at i = 3. Theorems II.3–II.4 identify the positive component radicals with the associated partition and its type with the corresponding amplitude distribution in Theorem IV.5 and VI.1.",
+      "definitions": "Definition I.1 gives APN and the prose following Definition I.2 gives quadraticity. Definition II.2 gives the partition notion. The paper’s V_b is the component radical because b being constant on the derivative image is equivalent to its vanishing on the linear part.",
+      "hypotheses": "The space is binary of dimension eight. The partition covers each nonzero vector uniquely. Map realization means APN in every nonzero direction and a bilinear normalized polarization. Only nonzero output functionals are counted.",
+      "reviewer": "site-review-h1tfqIYhtcN1SjBcpohKfqBLO8Mey1ipvkIqikkX-gg",
+      "scope": "One concrete type for VI.3 is in scope. Its nonrealizability also answers the quadratic i = 3 subquestion of VI.1. The authors propose the general problem and the fixed archive supplies the written exclusion of this instance.",
+      "source_statement": "Open Problem VI.3 on page 14 asks for further types that occur geometrically and are excluded for quadratic APN functions. The frozen README specializes the question to the eight-dimensional type selected in the fixed archive."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib. Its source correspondence uses Definition I.1, Definition II.2 and Theorems II.3, II.4 and II.21. The separate written exclusion is at the pinned TrureTuring archive.",
+    "domains": "The input and output are Fin 8 → ZMod 2 and the component indices range over the linear dual of the output. All vector spaces and sets of functionals in the target are finite.",
+    "nonvacuity": "Refining three parts of a 4-spread gives an actual geometric partition. The counts cover 255 nonzero vectors and the component profile covers all 255 nonzero functionals.",
+    "preparer": "site-publication-ad2b04f53ff08a779e660837103a51cfb1963d7f",
+    "reviewer": "site-review-h1tfqIYhtcN1SjBcpohKfqBLO8Mey1ipvkIqikkX-gg",
+    "source_sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b",
+    "target_digest": "ac72854cf889c6022cdf7cc4f7d94af1420f5d7cbf301b75f05da6f83c4f9c92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Hannah Bénéteau",
+      "Nicolas Goluboff",
+      "Lukas Kölsch",
+      "Divyesh Vaghasiya"
+    ],
+    "locator": "§VI, Open Problem VI.3, p. 14 (PDF p. 14). Dimension-eight example for VI.3, corresponding to i = 3 in VI.1 (p. 13) and Theorem IV.5 (p. 12).",
+    "path": "README.md",
+    "prior_credit": "Bénéteau, Goluboff, Kölsch and Vaghasiya pose VI.3 and give the geometric construction in Theorem II.21. The cited TrureTuring archive supplies a written proof excluding the type for quadratic APN maps and records Lean verification as pending.",
+    "revision": "ad2b04f53ff08a779e660837103a51cfb1963d7f",
+    "sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b"
+  },
+  "source_digest": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b",
+  "sources": {
+    "README.md": {
+      "sha256": "817b79c5882ea7607bb509b1646a72e3dad6ae99b60cbb9a4393054ed844100b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev BeneteauAPN.V := Fin 8 → ZMod 2\nabbrev BeneteauAPN.Component := Module.Dual (ZMod 2) BeneteauAPN.V\nabbrev BeneteauAPN.Bilinear :=\n  BeneteauAPN.V →ₗ[ZMod 2] BeneteauAPN.V →ₗ[ZMod 2] BeneteauAPN.V\n\n/-- The geometric partition into fifteen planes and fourteen four-dimensional spaces. -/\ndef BeneteauAPN.PartitionExists : Prop :=\n  ∃ P : Fin 29 → Submodule (ZMod 2) BeneteauAPN.V,\n    Function.Injective P ∧\n    (∀ i, Module.finrank (ZMod 2) (P i) = (if i.val < 15 then 2 else 4)) ∧\n    ∀ x : BeneteauAPN.V, x ≠ 0 → ∃! i : Fin 29, x ∈ P i\n\n/-- Every fiber of a derivative in a nonzero direction has size at most two. -/\ndef BeneteauAPN.IsAPN (F : BeneteauAPN.V → BeneteauAPN.V) : Prop :=\n  ∀ a z : BeneteauAPN.V, a ≠ 0 →\n    (Finset.univ.filter fun x : BeneteauAPN.V => F (x + a) + F x = z).card ≤ 2\n\n/-- Bilinearity of the polarization expresses Boolean degree at most two. -/\ndef BeneteauAPN.IsPolar (F : BeneteauAPN.V → BeneteauAPN.V)\n    (B : BeneteauAPN.Bilinear) : Prop :=\n  ∀ x y : BeneteauAPN.V, B x y = F (x + y) + F x + F y + F 0\n\nnoncomputable def BeneteauAPN.radical\n    (B : BeneteauAPN.Bilinear) (b : BeneteauAPN.Component) :\n    Submodule (ZMod 2) BeneteauAPN.V :=\n  ⨅ y : BeneteauAPN.V, LinearMap.ker (b.comp (B.flip y))\n\n/-- Count positive radical dimensions by nonzero component index. -/\ndef BeneteauAPN.HasPartitionType (B : BeneteauAPN.Bilinear) : Prop :=\n  (∀ b : BeneteauAPN.Component, b ≠ 0 →\n    let r := Module.finrank (ZMod 2) (BeneteauAPN.radical B b)\n    r = 0 ∨ r = 2 ∨ r = 4) ∧\n  Set.ncard {b : BeneteauAPN.Component |\n    b ≠ 0 ∧ Module.finrank (ZMod 2) (BeneteauAPN.radical B b) = 2} = 15 ∧\n  Set.ncard {b : BeneteauAPN.Component |\n    b ≠ 0 ∧ Module.finrank (ZMod 2) (BeneteauAPN.radical B b) = 4} = 14\n\n/-- A concrete eight-dimensional instance of Open Problem VI.3. -/\ndef wishpool_target_prop : Prop :=\n  BeneteauAPN.PartitionExists ∧\n    ¬ (∃ (F : BeneteauAPN.V → BeneteauAPN.V) (B : BeneteauAPN.Bilinear),\n        BeneteauAPN.IsAPN F ∧ BeneteauAPN.IsPolar F B ∧ BeneteauAPN.HasPartitionType B)\n",
+    "state": "preparing",
+    "target_digest": "ac72854cf889c6022cdf7cc4f7d94af1420f5d7cbf301b75f05da6f83c4f9c92"
+  },
+  "target_id": "proposition"
+}
